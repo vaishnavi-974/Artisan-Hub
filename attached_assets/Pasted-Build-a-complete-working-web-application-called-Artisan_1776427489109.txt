@@ -1,0 +1,397 @@
+Build a complete working web application called **"Artisan Path"**.
+
+=====================
+CRITICAL REQUIREMENTS
+=====================
+
+* Use Node.js + Express
+* Use ONE file: index.js
+* MUST include backend server
+* MUST render FULL WEBSITE using:
+
+app.get("/", (req, res) => {
+res.send(`FULL HTML + CSS + JS WEBSITE`);
+});
+
+* DO NOT create only APIs
+* DO NOT create frontend-only apps
+* When I click RUN → I must see a WEBSITE
+
+=====================
+MODES
+=====
+
+* Artisan Mode
+* User Mode
+
+=====================
+NAVIGATION (DYNAMIC)
+====================
+
+USER MODE:
+
+* Home
+* Learn
+* Teachers
+* Events
+* Language Selector
+
+ARTISAN MODE:
+
+* Home
+* Add Product
+* Portfolio
+* Events
+* Language Selector
+
+IMPORTANT:
+
+* Do NOT show Learn & Teachers in Artisan mode
+
+=====================
+ARTISAN PROFILE
+===============
+
+* Name
+* Skill (Painting, Jewelry, Handloom, Pottery, Crafts)
+* Location (City)
+* Available for Teaching
+
+IMPORTANT:
+
+* Save globally
+* MUST NOT reset
+
+=====================
+ADD PRODUCT
+===========
+
+* Title
+
+* Upload Image (file input → base64)
+
+* Price ₹
+
+* Category
+
+* Add instantly (no delay)
+
+=====================
+IMAGE SYSTEM (FIXED)
+====================
+
+* Use uploaded image first
+* Else use category image:
+
+Painting → painting
+Jewelry → necklace
+Handloom → saree
+Pottery → clay pots
+Crafts → handmade crafts
+
+* NEVER mismatch images
+
+=====================
+AI ANALYSIS (LANGUAGE INTELLIGENCE)
+===================================
+
+When artisan clicks "Analyze & Add":
+
+Show popup:
+
+* Description
+* Suggested Price
+* Demand
+* Improvements
+* Steps
+
+IMPORTANT:
+
+* AI output must be in selected language
+
+* Store original English AI data:
+  aiDescriptionOriginal
+  aiStepsOriginal
+  aiImprovementsOriginal
+
+* Translate dynamically using function t()
+
+* Demand shown ONLY:
+  ✔ in analysis
+  ✔ in portfolio
+
+* Demand NOT shown to users
+
+=====================
+PORTFOLIO (AUTO UPDATE)
+=======================
+
+Show:
+
+* Name
+* Skill
+* Location
+* Teaching availability
+* Total products
+
+IMPORTANT:
+
+* Updates instantly after product added
+
+=====================
+USER INTERFACE
+==============
+
+HOME:
+
+* Show products
+
+* Show:
+  Image
+  Title
+  Price ₹
+  Category ONLY
+
+* Do NOT show demand
+
+=====================
+PRODUCT DETAIL
+==============
+
+* Image
+* Description
+* Improvements
+* Steps
+
+=====================
+COURSE SYSTEM
+=============
+
+Learn page:
+
+* Show steps as courses
+
+=====================
+TEACHERS SYSTEM (AUTO SYNC)
+===========================
+
+* Show artisans where:
+  availableForTeaching === true
+
+IMPORTANT:
+
+* When artisan is added:
+  → must appear instantly
+
+=====================
+NEARBY TEACHERS
+===============
+
+Input:
+
+* City
+
+Filter:
+
+* category + location
+
+=====================
+EVENTS SYSTEM
+=============
+
+PREDEFINE EVENTS:
+
+Each event must include:
+
+* name
+* category
+* location
+* date
+* availableSpots
+* participatingArtisansCount
+
+=====================
+ARTISAN EVENTS
+==============
+
+* Show events based on artisan location
+* Join button
+
+=====================
+USER EVENTS (FILTERED)
+======================
+
+Inputs:
+
+* Category
+* City
+
+Filter logic:
+event.category === selectedCategory
+AND
+event.location === enteredCity
+
+Display:
+
+* Event Name
+* Category
+* Location
+* Date
+* Spots
+* Number of artisans
+
+If no match:
+"No events available"
+
+=====================
+LANGUAGE SYSTEM (FULL FIX)
+==========================
+
+Languages:
+
+* English
+* Hindi
+* Telugu
+* Tamil
+* Kannada
+* Marathi
+* Bengali
+* Urdu
+
+IMPORTANT:
+
+1. Create translation dictionary for ALL text:
+
+* Navbar
+* Buttons
+* Labels
+* Messages
+
+2. Create function:
+   function t(text)
+
+3. Store AI original content
+
+4. On language change:
+
+* Re-render FULL UI
+
+5. Translate EVERYTHING:
+   ✔ UI
+   ✔ AI description
+   ✔ AI steps
+   ✔ AI improvements
+   ✔ Demand
+
+=====================
+PREDEFINED PRODUCTS
+===================
+
+Add initial products:
+
+PAINTING:
+
+* Warli Painting
+* Madhubani Painting
+
+JEWELRY:
+
+* Kundan Necklace
+* Silver Earrings
+
+HANDLOOM:
+
+* Banarasi Saree
+* Cotton Dupatta
+
+POTTERY:
+
+* Clay Pots
+* Terracotta Vase
+
+CRAFTS:
+
+* Bamboo Basket
+* Wooden Decor
+
+Each must include:
+
+* correct image
+* AI data
+
+=====================
+RENDER SYSTEM (CRITICAL)
+========================
+
+Create:
+
+* renderProducts()
+* renderPortfolio()
+* renderTeachers()
+* renderEvents()
+* renderUI()
+
+After ANY action:
+
+* Add product
+* Add artisan
+* Change language
+* Change filters
+
+CALL:
+renderUI()
+
+=====================
+RESPONSIVE DESIGN
+=================
+
+Use CSS grid:
+
+.grid {
+display: grid;
+gap: 20px;
+}
+
+@media (max-width: 600px) {
+.grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+.grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 901px) {
+.grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+Images:
+
+* width: 100%
+* height: auto
+
+=====================
+UI DESIGN
+=========
+
+* Name: Artisan Path
+* Soft gradient background
+* Modern UI
+* Rounded cards
+* Shadows
+* Hover effects
+
+=====================
+GOAL
+====
+
+* FULL WEBSITE (not API)
+* All features working
+* Language fully working
+* AI multilingual
+* Portfolio auto updating
+* Teachers auto syncing
+* Events filtered properly
+* Responsive UI
+* Hackathon ready
+
+Generate COMPLETE WORKING CODE in ONE file (index.js).

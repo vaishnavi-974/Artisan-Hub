@@ -11,6 +11,12 @@ interface Props {
   onNavigate: (page: string) => void;
 }
 
+const demandColors = {
+  Low: { bg: "bg-yellow-50", text: "text-yellow-700", dot: "bg-yellow-400" },
+  Medium: { bg: "bg-blue-50", text: "text-blue-700", dot: "bg-blue-400" },
+  High: { bg: "bg-green-50", text: "text-green-700", dot: "bg-green-400" },
+};
+
 export default function PortfolioPage({ onNavigate }: Props) {
   const state = useStore();
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -37,6 +43,13 @@ export default function PortfolioPage({ onNavigate }: Props) {
     setTimeout(() => setSaved(false), 2000);
   }
 
+  // Demand breakdown across all products
+  const demandCounts = state.products.reduce((acc, p) => {
+    const d = p.aiAnalysis?.demand;
+    if (d) acc[d] = (acc[d] || 0) + 1;
+    return acc;
+  }, {} as Record<string, number>);
+
   return (
     <div className="min-h-screen py-8 px-4" style={{ background: "linear-gradient(160deg, #fff8f0 0%, #fff3e6 100%)" }}>
       <div className="max-w-4xl mx-auto">
@@ -59,7 +72,7 @@ export default function PortfolioPage({ onNavigate }: Props) {
 
             {!editingProfile ? (
               <div>
-                <div className="flex items-start justify-between">
+                <div className="flex items-start justify-between gap-4 flex-wrap">
                   <div>
                     <h2 className="text-xl font-bold text-gray-800">
                       {profile.name || t("noProfile", state.language)}
@@ -89,29 +102,52 @@ export default function PortfolioPage({ onNavigate }: Props) {
                   </button>
                 </div>
 
+                {/* Stats row */}
                 <div className="flex flex-wrap gap-3 mt-4">
+                  {/* Total Products */}
                   <div className="bg-orange-50 rounded-xl px-4 py-2 text-center">
                     <p className="text-2xl font-bold text-orange-600">{state.products.length}</p>
                     <p className="text-xs text-gray-500">{t("totalProducts", state.language)}</p>
                   </div>
-                  {profile.availableForTeaching && (
-                    <div className="bg-green-50 rounded-xl px-4 py-2 flex items-center gap-2">
-                      <span className="text-green-600">✓</span>
-                      <span className="text-sm text-green-700 font-medium">
-                        {t("availableForTeaching", state.language)}
-                      </span>
-                    </div>
-                  )}
+
+                  {/* Teaching Status */}
+                  <div className={`rounded-xl px-4 py-2 flex items-center gap-2 ${profile.availableForTeaching ? "bg-green-50" : "bg-gray-50"}`}>
+                    <span className={profile.availableForTeaching ? "text-green-600" : "text-gray-400"}>
+                      {profile.availableForTeaching ? "✓" : "✗"}
+                    </span>
+                    <span className={`text-sm font-medium ${profile.availableForTeaching ? "text-green-700" : "text-gray-500"}`}>
+                      {profile.availableForTeaching ? t("teachingYes", state.language) : t("teachingNo", state.language)}
+                    </span>
+                  </div>
                 </div>
+
+                {/* Demand Breakdown — artisan only */}
+                {Object.keys(demandCounts).length > 0 && (
+                  <div className="mt-5">
+                    <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
+                      {t("demandLabel", state.language)} Breakdown
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      {(["High", "Medium", "Low"] as const).map((d) =>
+                        demandCounts[d] ? (
+                          <div key={d} className={`flex items-center gap-2 px-4 py-2 rounded-xl ${demandColors[d].bg}`}>
+                            <span className={`w-2 h-2 rounded-full ${demandColors[d].dot}`} />
+                            <span className={`text-sm font-semibold ${demandColors[d].text}`}>
+                              {t(d, state.language)}: {demandCounts[d]} product{demandCounts[d] > 1 ? "s" : ""}
+                            </span>
+                          </div>
+                        ) : null
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="space-y-4">
                 <h3 className="font-bold text-gray-800">{t("artisanProfile", state.language)}</h3>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase">
-                    {t("name", state.language)}
-                  </label>
+                  <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase">{t("name", state.language)}</label>
                   <input
                     type="text"
                     value={name}
@@ -122,9 +158,7 @@ export default function PortfolioPage({ onNavigate }: Props) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase">
-                    {t("skill", state.language)}
-                  </label>
+                  <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase">{t("skill", state.language)}</label>
                   <select
                     value={skill}
                     onChange={(e) => setSkill(e.target.value as typeof skill)}
@@ -137,9 +171,7 @@ export default function PortfolioPage({ onNavigate }: Props) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase">
-                    {t("location", state.language)}
-                  </label>
+                  <label className="block text-xs font-semibold text-gray-500 mb-1 uppercase">{t("location", state.language)}</label>
                   <input
                     type="text"
                     value={location}
@@ -182,7 +214,7 @@ export default function PortfolioPage({ onNavigate }: Props) {
           </div>
         </div>
 
-        {/* Products */}
+        {/* Products per demand group */}
         <div>
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-gray-800 text-lg">
@@ -209,23 +241,46 @@ export default function PortfolioPage({ onNavigate }: Props) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {state.products.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onViewDetail={setSelectedProduct}
-                />
-              ))}
-            </div>
+            <>
+              {/* Show grouped by demand if demand data exists */}
+              {(["High", "Medium", "Low"] as const).map((demand) => {
+                const group = state.products.filter((p) => p.aiAnalysis?.demand === demand);
+                if (group.length === 0) return null;
+                const colors = demandColors[demand];
+                return (
+                  <div key={demand} className="mb-6">
+                    <div className={`flex items-center gap-2 mb-3 px-3 py-1.5 rounded-full w-fit ${colors.bg}`}>
+                      <span className={`w-2 h-2 rounded-full ${colors.dot}`} />
+                      <span className={`text-xs font-semibold ${colors.text}`}>
+                        {t(demand, state.language)} {t("demandLabel", state.language)} ({group.length})
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                      {group.map((product) => (
+                        <ProductCard key={product.id} product={product} onViewDetail={setSelectedProduct} />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+              {/* Products without demand */}
+              {(() => {
+                const noDemand = state.products.filter((p) => !p.aiAnalysis?.demand);
+                if (noDemand.length === 0) return null;
+                return (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-2">
+                    {noDemand.map((product) => (
+                      <ProductCard key={product.id} product={product} onViewDetail={setSelectedProduct} />
+                    ))}
+                  </div>
+                );
+              })()}
+            </>
           )}
         </div>
       </div>
 
-      <ProductDetailModal
-        product={selectedProduct}
-        onClose={() => setSelectedProduct(null)}
-      />
+      <ProductDetailModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
     </div>
   );
 }
