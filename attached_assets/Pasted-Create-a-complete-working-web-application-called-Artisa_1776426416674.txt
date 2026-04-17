@@ -1,0 +1,287 @@
+Create a complete working web application called **"Artisan Path"**.
+
+=====================
+CRITICAL REQUIREMENT (VERY IMPORTANT)
+=====================================
+
+* Use Node.js + Express
+* Use ONE file (index.js)
+* MUST render a FULL WEBSITE using:
+
+app.get("/", (req, res) => {
+res.send(`FULL HTML PAGE`);
+});
+
+* DO NOT create only APIs
+* When I click RUN → I must see a WEBSITE (not JSON/API)
+
+=====================
+CORE SYSTEM
+===========
+
+Two modes:
+
+* Artisan Mode
+* User Mode
+
+=====================
+NAVIGATION (DYNAMIC)
+====================
+
+USER MODE:
+
+* Home
+* Learn
+* Teachers
+* Events
+* Language Selector
+
+ARTISAN MODE:
+
+* Home
+* Add Product
+* Portfolio
+* Events
+* Language Selector
+
+IMPORTANT:
+
+* Do NOT show Learn & Teachers in Artisan mode
+
+=====================
+ARTISAN PROFILE (FIXED)
+=======================
+
+* Name
+* Skill (Painting, Jewelry, Handloom, Pottery, Crafts)
+* Location (City)
+* Available for Teaching (checkbox)
+
+IMPORTANT:
+
+* Save globally
+* MUST NOT reset on navigation
+* Portfolio must always show saved data
+
+=====================
+ADD PRODUCT (FAST + CORRECT)
+============================
+
+* Title
+* Upload Image (file input → base64)
+* Price ₹
+* Category
+
+IMPORTANT:
+
+* Product must be added instantly
+* No delay
+
+=====================
+IMAGE FIX (CRITICAL)
+====================
+
+1. Always use uploaded image first
+2. If no image → use category-based fallback:
+
+Painting → painting image
+Jewelry → necklace image
+Handloom → saree/cloth image
+Pottery → clay pots
+Crafts → handmade crafts
+
+3. NEVER use random mismatched images
+
+=====================
+AI ANALYSIS (CORRECT FLOW)
+==========================
+
+When artisan clicks "Analyze & Add":
+
+Show popup:
+
+* Description
+* Suggested Price
+* Demand
+* Improvements
+* Steps
+
+IMPORTANT:
+
+* Demand visible ONLY to artisan
+* Save AI data with product
+* DO NOT show demand to users
+
+=====================
+PORTFOLIO (AUTO UPDATE FIX)
+===========================
+
+Show:
+
+* Name
+* Skill
+* Location
+* Teaching availability
+* Total products
+
+IMPORTANT FIX:
+
+* After adding product:
+  ✔ Portfolio updates instantly
+  ✔ No refresh needed
+
+Implement:
+
+* renderProducts()
+* renderPortfolio()
+
+Call both after adding product
+
+=====================
+USER INTERFACE
+==============
+
+HOME:
+
+* Show products
+* Show:
+  Image
+  Title
+  Price ₹
+  Category ONLY
+
+IMPORTANT:
+
+* Do NOT show demand
+
+=====================
+PRODUCT DETAIL
+==============
+
+* Image
+* Description
+* Improvements
+* Steps
+
+=====================
+COURSE SYSTEM
+=============
+
+Learn page (USER ONLY):
+
+* Show steps as courses
+
+=====================
+TEACHERS (AUTO UPDATE)
+======================
+
+* Show artisans where:
+  Available for Teaching = true
+
+IMPORTANT:
+
+* New artisan must appear instantly
+
+=====================
+NEARBY TEACHERS
+===============
+
+Filter:
+
+* Category
+* City
+
+=====================
+EVENTS SYSTEM
+=============
+
+ARTISAN:
+
+* Show nearby events (based on location)
+* Join event button
+
+USER:
+
+* Show nearby artisans
+* Book artisan button
+
+=====================
+LANGUAGE SYSTEM (FULL FIX)
+==========================
+
+Languages:
+
+* English
+* Hindi
+* Telugu
+* Tamil
+* Kannada
+* Marathi
+* Bengali
+* Urdu
+
+CRITICAL FIX:
+
+1. Create translation dictionary for ALL text:
+
+* Navbar
+* Buttons
+* Labels
+* Messages
+
+2. Store ORIGINAL AI content:
+
+* aiDescriptionOriginal
+* aiStepsOriginal
+* aiImprovementsOriginal
+
+3. Create:
+   function t(text)
+
+4. On language change:
+
+* Re-render FULL UI
+* Translate EVERYTHING:
+  ✔ Navbar
+  ✔ Buttons
+  ✔ Labels
+  ✔ AI description
+  ✔ AI steps
+  ✔ AI improvements
+
+5. Steps MUST change language
+
+=====================
+DATA FIXES
+==========
+
+* Correct mapping:
+  image → correct product
+  description → correct product
+
+* Remove "Category" prefix text
+
+=====================
+UI DESIGN (PROFESSIONAL)
+========================
+
+* Website name: Artisan Path
+* Soft gradient background (cream + orange)
+* Clean modern cards
+* Rounded corners
+* Shadows
+* Hover effects
+* Responsive grid
+
+=====================
+GOAL
+====
+
+* FULL WEBSITE (not API)
+* All features working
+* No bugs
+* Fast UI
+* Clean UX
+* Hackathon ready
+
+Generate COMPLETE WORKING CODE in ONE file (index.js).

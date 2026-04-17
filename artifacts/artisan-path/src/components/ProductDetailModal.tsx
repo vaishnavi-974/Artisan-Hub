@@ -1,0 +1,109 @@
+
+import { useStore } from "@/hooks/useStore";
+import { t } from "@/lib/translations";
+import { getProductImage } from "@/lib/fallback-images";
+import type { Product } from "@/lib/store";
+
+interface Props {
+  product: Product | null;
+  onClose: () => void;
+}
+
+export default function ProductDetailModal({ product, onClose }: Props) {
+  const state = useStore();
+
+  if (!product) return null;
+
+  const imgSrc = getProductImage(product.imageBase64, product.category);
+  const ai = product.aiAnalysis;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center text-gray-600 transition-colors"
+        >
+          ✕
+        </button>
+
+        <div className="relative overflow-hidden rounded-t-3xl" style={{ height: 280 }}>
+          <img
+            src={imgSrc}
+            alt={product.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          <div className="absolute bottom-4 left-4 right-4">
+            <span className="bg-orange-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+              {t(product.category as "Painting", state.language)}
+            </span>
+            <h2 className="text-white font-bold text-xl mt-1">{product.title}</h2>
+            <p className="text-orange-200 font-semibold">₹{product.price.toLocaleString("en-IN")}</p>
+          </div>
+        </div>
+
+        <div className="p-6 space-y-5">
+          {ai && (
+            <>
+              {/* Description */}
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                  <span className="text-orange-500">📖</span> {t("description", state.language)}
+                </h3>
+                <p className="text-gray-600 text-sm leading-relaxed">{ai.descriptionOriginal}</p>
+              </div>
+
+              {/* Steps as Course */}
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                  <span className="text-orange-500">📚</span> {t("steps", state.language)}
+                </h3>
+                <div className="space-y-2">
+                  {ai.stepsOriginal.map((step, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                      <span className="flex-shrink-0 w-6 h-6 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xs font-bold">
+                        {i + 1}
+                      </span>
+                      <p className="text-gray-600 text-sm leading-relaxed">{step}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Improvements */}
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                  <span className="text-orange-500">✨</span> {t("improvements", state.language)}
+                </h3>
+                <div className="space-y-2">
+                  {ai.improvementsOriginal.map((imp, i) => (
+                    <div key={i} className="flex items-start gap-2">
+                      <span className="text-green-500 mt-0.5 flex-shrink-0">•</span>
+                      <p className="text-gray-600 text-sm">{imp}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
+
+          {!ai && (
+            <p className="text-gray-500 text-sm italic">
+              {t("noProducts", state.language)}
+            </p>
+          )}
+
+          <button
+            onClick={onClose}
+            className="w-full py-3 rounded-xl font-semibold text-white transition-all"
+            style={{ background: "linear-gradient(135deg, #ff8c42, #d4580a)" }}
+          >
+            {t("close", state.language)}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
