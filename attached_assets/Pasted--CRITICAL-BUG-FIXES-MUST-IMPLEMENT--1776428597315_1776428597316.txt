@@ -1,0 +1,127 @@
+=====================
+CRITICAL BUG FIXES (MUST IMPLEMENT)
+===================================
+
+=====================
+
+1. IMAGE DUPLICATION FIX
+   =====================
+
+Ensure EACH predefined product has UNIQUE correct image:
+
+PAINTING:
+
+* Warli Painting → tribal art image
+* Madhubani → madhubani art image
+
+JEWELRY:
+
+* Kundan Necklace → necklace image
+* Silver Earrings → earrings image
+
+HANDLOOM:
+
+* Saree → saree image
+* Dupatta → cloth image
+
+POTTERY:
+
+* Clay Pots → pot image
+* Vase → terracotta vase
+
+CRAFTS:
+
+* Basket → bamboo basket
+* Wooden Decor → wood carving
+
+IMPORTANT:
+
+* DO NOT reuse same image URL
+* Each product must have different image
+
+=====================
+2. FULL LANGUAGE FIX (VERY IMPORTANT)
+=====================================
+
+When language changes:
+
+Translate EVERYTHING:
+
+✔ Navbar
+✔ Buttons
+✔ Product titles
+✔ Product descriptions
+✔ AI Description
+✔ AI Improvements
+✔ AI Steps
+✔ Events
+✔ Teacher details
+✔ Learn page content
+
+IMPLEMENT:
+
+* Store original English data
+* Use function t(text)
+* Re-render FULL UI on language change
+
+=====================
+3. LEARN PAGE FIX
+=================
+
+* Learn page must show ONLY step-by-step guides
+* Extract steps from products
+
+Display:
+
+* Product name
+* Steps (1,2,3...)
+
+IMPORTANT:
+
+* Steps MUST be translated
+
+=====================
+4. EVENTS ROLE FIX
+==================
+
+ARTISAN MODE:
+✔ Show:
+
+* Available Spots
+* Join Event button
+
+USER MODE:
+✔ Show:
+
+* Number of artisans
+* Book Artisan button
+
+IMPORTANT:
+
+* DO NOT show spots to users
+* DO NOT show artisan count to artisans
+
+=====================
+5. REAL-TIME LANGUAGE UPDATE
+============================
+
+When language changes:
+
+CALL:
+renderUI()
+
+Everything must update instantly:
+
+* Products
+* Steps
+* Events
+* Teachers
+
+=====================
+GOAL
+====
+
+* No duplicate images
+* Full language translation working
+* Learn page correct
+* Events role-based display correct
