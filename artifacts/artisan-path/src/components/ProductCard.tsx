@@ -11,7 +11,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, onViewDetail }: ProductCardProps) {
   const state = useStore();
-  const imgSrc = getProductImage(product.imageBase64, product.category);
+  const imgSrc = getProductImage(product.imageBase64, product.category, product.id);
 
   return (
     <div

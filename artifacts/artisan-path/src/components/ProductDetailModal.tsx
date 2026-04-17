@@ -15,7 +15,7 @@ export default function ProductDetailModal({ product, onClose }: Props) {
 
   if (!product) return null;
 
-  const imgSrc = getProductImage(product.imageBase64, product.category);
+  const imgSrc = getProductImage(product.imageBase64, product.category, product.id);
   const ai = product.aiAnalysis;
 
   const description = ai ? getTranslatedDescription(ai, product.category, state.language) : null;
